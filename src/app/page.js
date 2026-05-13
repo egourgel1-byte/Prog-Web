@@ -12,6 +12,7 @@ import {useState} from "react";
  */
 
 export default function Home() {
+
     // variável de estado
     const [name, setName] = useState("mundo!");
 
@@ -20,23 +21,33 @@ export default function Home() {
         () => { setName("mundo!")}
 
     return (
-    <div className={styles.page}>
-      <main className={styles.main}>
-        <h2>Olá {name}</h2>
+        <div className={styles.page}>
+            <main className={styles.main}>
 
-          <button style={{width: '100px', fontSize: '16px'}} onClick={
-              () => {setName("MUNDO!!!!")}
-          }>
-              Clica em mim ;)
-          </button>
+                <h1>Emerson Gourgel</h1>
 
-          <button style={{width: '100px', fontSize: '16px'}} onClick={alterName}>
-              Clica em mim antes :D
-          </button>
+                <h2>Olá {name}</h2>
 
-          <input value={name}
-                 onChange={(e) => setName(e.target.value)} />
-      </main>
-    </div>
-  );
+                <button
+                    style={{width: '100px', fontSize: '16px'}}
+                    onClick={() => {setName("MUNDO!!!!")}}
+                >
+                    Clica em mim ;)
+                </button>
+
+                <button
+                    style={{width: '100px', fontSize: '16px'}}
+                    onClick={alterName}
+                >
+                    Clica em mim antes :D
+                </button>
+
+                <input
+                    value={name}
+                    onChange={(e) => setName(e.target.value)}
+                />
+
+            </main>
+        </div>
+    );
 }
